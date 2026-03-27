@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyeguitos | Atraia Mais Clientes</title>
+  <link rel="icon" href="favicon.png">
+  <meta name="description" content="Orçamentos Personalizados para Design." />
+  <link href="https://db.onlinewebfonts.com/c/485cb942b643ee12f399edad1714b47e?family=TRY+Tosh+B+Medium" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050816;
+      --bg-2: #0c1433;
+      --surface: rgba(255,255,255,0.06);
+      --surface-2: rgba(255,255,255,0.04);
+      --stroke: rgba(255,255,255,0.12);
+      --text: #ffffff;
+      --muted: #b8c6ff;
+      --primary: #4de6ff;
+      --primary-2: #6d78ff;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+      --radius: 24px;
+      --max-width: 1160px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(77,230,255,0.16), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(109,120,255,0.16), transparent 32%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 22, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .topbar-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .dot {
+      color: var(--primary);
+      text-shadow: 0 0 14px rgba(77,230,255,0.65);
+    }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #03111a;
+      box-shadow: 0 12px 34px rgba(77,230,255,0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 42px rgba(77,230,255,0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(77,230,255,0.45);
+      background: rgba(77,230,255,0.06);
+    }
+
+    .hero {
+      padding: 72px 0 38px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+      line-height: 1.03;
+      margin-bottom: 18px;
+      max-width: 700px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary);
+      text-shadow: 0 0 20px rgba(77,230,255,0.22);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 610px;
+      margin-bottom: 24px;
+    }
+
+    .hero-points {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-points div {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #eef3ff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .card,
+    .benefit,
+    .contact-card,
+    .step,
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .lead-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lead-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -20%;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(77,230,255,0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .lead-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-card > p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f2f6ff;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      transition: 0.2s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255,255,255,0.55);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(77,230,255,0.55);
+      box-shadow: 0 0 0 4px rgba(77,230,255,0.08);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-note {
+      color: rgba(255,255,255,0.62);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .benefit {
+      padding: 24px;
+      transition: 0.25s ease;
+    }
+
+    .benefit:hover,
+    .contact-card:hover,
+    .step:hover,
+    .faq-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(77,230,255,0.40);
+    }
+
+    .benefit-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, rgba(77,230,255,0.18), rgba(109,120,255,0.18));
+      margin-bottom: 16px;
+    }
+
+    .benefit h3 {
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      padding: 24px;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #03111a;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 22px;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.04rem;
+    }
+
+    .contact-card p,
+    .contact-card span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 22px;
+    }
+
+    .faq-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cta-box {
+      padding: 32px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(77,230,255,0.14), rgba(109,120,255,0.10));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.64);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .benefits-grid,
+      .steps-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 20px, var(--max-width));
+      }
+
+      .topbar-inner {
+        min-height: 68px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+    select {
+  background-color: rgba(255,255,255,0.05);
+  color: #ffffff;
+}
+
+select option {
+  background-color: #0b1330; /* mesmo fundo do seu site */
+  color: #ffffff;
+}
+ .brand-name {
+   font-family: "TRY Tosh B Medium";
+  letter-spacing: 1px;
+}
+    .dot {
+  color: var(--primary);
+  text-shadow: 0 0 12px rgba(77, 230, 255, 0.6);
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="logo"><span class="brand-name">dyeguitos</span><span class="dot">.</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a href="index.html" class="btn btn-primary">Ver Portfólio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">🚀 Design, presença digital e conversão</div>
+          <h1>
+            Sua marca mais <span class="highlight">profissional</span>, mais atrativa e pronta pra vender no digital.
+          </h1>
+          <p>
+            Se você quer atrair mais clientes e ter uma presença mais profissional, você está no lugar certo.
+          </p>
+
+          <div class="hero-points">
+            <div>✅ Deixe sua marca mais profissional e atrativa.</div>
+            <div>✅ Tenha um perfil que passa confiança e gera interesse.</div>
+            <div>✅ Comece a atrair clientes todos os dias.</div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#lead-form">Quero atrair mais clientes</a>
+            <a class="btn btn-secondary" href="https://wa.me/5532991287307" target="_blank">Falar com especialista</a>
+          </div>
+        </div>
+
+        <div class="lead-card card" id="lead-form">
+          <h2>Solicite seu orçamento personalizado</h2>
+          <p>Preencha abaixo e receba uma proposta pensada para deixar sua marca mais profissional e atrair mais clientes.</p>
+
+          <form id="form">
+            <div class="grid-2">
+              <div class="field">
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" />
+              </div>
+
+              <div class="field">
+                <label for="whatsapp">WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="empresa">Nome da sua Empresa</label>
+                <input type="text" id="empresa" name="empresa" placeholder="Nome ou @instagram" />
+              </div>
+
+              <div class="field">
+                <label for="servico">O que você precisa hoje?</label>
+                <select id="servico" name="servico">
+                  <option value="">Selecione</option>
+                  <option>Design para Instagram</option>
+                  <option>Landing Page</option>
+                  <option>Gestão de Tráfego</option>
+                  <option>Identidade Visual</option>
+                  <option>Pacote Completo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="objetivo">Descreva seu objetivo (quanto mais detalhado, melhor)</label>
+              <textarea id="objetivo" name="objetivo" placeholder="Descreva rapidamente seu objetivo, projeto ou necessidade"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Quero atrair mais clientes!</button>
+            <p class="form-note">Atendimento rápido para entender seu projeto e te passar a melhor solução.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="section-head">
+          <h2>Por que sua marca precisa disso?</h2>
+          <p>Quando sua marca se apresenta melhor, ela transmite mais confiança, chama mais atenção e aumenta as chances de fechar novos clientes.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit">
+            <div class="benefit-icon">💼</div>
+            <h3>Mais profissionalismo</h3>
+            <p>Sua marca passa mais credibilidade e causa uma impressão muito melhor logo no primeiro contato.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">⭐</div>
+            <h3>Mais autoridade</h3>
+            <p>Uma apresentação visual forte ajuda seu negócio a parecer mais sério, mais confiável e mais preparado para vender..</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">⚡</div>
+            <h3>Mais chances de fechar</h3>
+            <p>Com uma comunicação mais clara e estratégica, você atrai pessoas mais interessadas no que realmente oferece.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <h2>Como você começa a atrair clientes</h2>
+          <p>Um processo simples e direto para transformar visitantes em clientes.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Primeiro contato</h3>
+            <p>O cliente chega até você através do Instagram, anúncios ou indicação.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Geração de interesse</h3>
+            <p>Ele entende o que você faz, percebe valor no seu serviço e se sente mais confiante para entrar em contato.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Contato e fechamento</h3>
+            <p>O cliente preenche o formulário ou chama no WhatsApp, iniciando o atendimento e aumentando as chances de fechar negócio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Vamos atrair mais clientes para o seu negócio?</h2>
+            <p>Eu te ajudo a deixar sua marca mais profissional, atrativa e preparada para gerar mais contatos e oportunidades de venda.</p>
+          </div>
+          <a class="btn btn-primary" href="#lead-form">Quero atrair mais clientes</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dúvidas frequentes</h2>
+          <p>Algumas respostas rápidas que ajudam o visitante a tomar decisão mais fácil.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Em quanto tempo vou receber resposta?</h3>
+            <p>Normalmente o contato é feito o mais rápido possível, dentro do horário comercial.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Posso solicitar mais de um serviço?</h3>
+            <p>Sim. Você pode solicitar tudo o que precisa no mesmo atendimento, como design, landing page e tráfego pago.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Como funciona o atendimento?</h3>
+            <p>Após enviar o formulário, entro em contato para entender melhor sua necessidade e montar a melhor solução para o seu negócio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-head">
+          <h2>Vamos conversar?</h2>
+          <p>Escolha o canal mais rápido para você e vamos conversar sobre o seu projeto.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="https://wa.me/5532991287307" target="_blank">
+            <strong>WhatsApp</strong>
+            <p>Atendimento rápido para orçamento e dúvidas.</p>
+          </a>
+
+          <a class="contact-card" href="https://instagram.com/dyeguitosdesign" target="_blank">
+            <strong>Instagram</strong>
+            <span>Veja conteúdos, trabalhos e novidades.</span>
+          </a>
+
+          <a class="contact-card" href="https://www.behance.net/dyegometelo1" target="_blank">
+            <strong>Portfólio</strong>
+            <p>Conheça meus projetos e veja o nível dos trabalhos.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Dyeguitos © 2022</div>
+      <div>Design, presença digital e estratégia para sua marca.</div>
+    </div>
+  </footer>
+  <script>
+document.getElementById("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    nome: document.querySelector('[name="nome"]').value,
+    whatsapp: document.querySelector('[name="whatsapp"]').value,
+    empresa: document.querySelector('[name="empresa"]').value,
+    servico: document.querySelector('[name="servico"]').value,
+    objetivo: document.querySelector('[name="objetivo"]').value
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbxnnHAoH2kg9VJmQbKkb8wMXUqbiXZH0nBRwn_Ulkjt_ZnAHFVN3oIbVkYrWmVjaiz7/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+  }).then(() => {
+    alert("Enviado com sucesso!");
+  });
+});
+</script>
+</body>
+</html>

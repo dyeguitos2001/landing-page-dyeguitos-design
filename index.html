@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyeguitos | Atraia mais Clientes </title>
+  <link rel="icon" href="favicon.png">
+  <meta name="description" content="Landing page do Dyeguitos para apresentar serviços, portfólio e gerar contatos." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050816;
+      --bg-2: #0b1330;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --stroke: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --muted: #b8c6ff;
+      --primary: #4de6ff;
+      --primary-2: #6e7dff;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --max-width: 1180px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(77, 230, 255, 0.16), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(110, 125, 255, 0.16), transparent 30%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 8, 22, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .topbar-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #03111a;
+      box-shadow: 0 10px 30px rgba(77, 230, 255, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(77, 230, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(77, 230, 255, 0.45);
+      background: rgba(77, 230, 255, 0.06);
+    }
+
+    .hero {
+      padding: 84px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: 1.03;
+      margin-bottom: 18px;
+      max-width: 720px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--primary);
+      text-shadow: 0 0 22px rgba(77,230,255,0.26);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .metric,
+    .card,
+    .service,
+    .portfolio-item,
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .metric {
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto -15%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(77,230,255,0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .profile-mini img {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(77,230,255,0.75);
+      box-shadow: 0 0 24px rgba(77,230,255,0.18);
+    }
+
+    .profile-mini small {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .profile-mini h3 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-mini p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(77,230,255,0.18), rgba(110,125,255,0.18));
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .feature-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feature-item span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service {
+      padding: 24px;
+      transition: 0.25s ease;
+    }
+
+    .service:hover,
+    .portfolio-item:hover,
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(77,230,255,0.4);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(77,230,255,0.18), rgba(110,125,255,0.20));
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .service h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .service ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: #edf2ff;
+      font-size: 0.93rem;
+    }
+
+    .service ul li::before {
+      content: "•";
+      color: var(--primary);
+      margin-right: 8px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .portfolio-item {
+      overflow: hidden;
+    }
+
+    .portfolio-image {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, rgba(77,230,255,0.14), rgba(110,125,255,0.14));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.86);
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .portfolio-content {
+      padding: 20px;
+    }
+
+    .portfolio-tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--primary);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-content h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .portfolio-content p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .about-card {
+      padding: 28px;
+    }
+
+    .about-image {
+      min-height: 420px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(77,230,255,0.18), rgba(110,125,255,0.10));
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.82);
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .about-points div {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #eef3ff;
+    }
+
+    .cta-section {
+      padding: 24px 0 60px;
+    }
+
+    .cta-box {
+      padding: 34px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(77,230,255,0.14), rgba(110,125,255,0.10));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 22px;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .contact-card span,
+    .contact-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.64);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about,
+      .services-grid,
+      .portfolio-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .about-image {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 20px, var(--max-width));
+      }
+
+      .topbar-inner {
+        min-height: 68px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cta-box {
+        padding: 24px;
+      }
+    }
+    .brand-name {
+   font-family: "TRY Tosh B Medium";
+  letter-spacing: 1px;
+}
+    .dot {
+  color: var(--primary);
+  text-shadow: 0 0 12px rgba(77, 230, 255, 0.6);
+}
+  </style>
+</head>
+ <link href="https://db.onlinewebfonts.com/c/485cb942b643ee12f399edad1714b47e?family=TRY+Tosh+B+Medium" rel="stylesheet"> 
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="logo"><span class="brand-name">dyeguitos</span><span class="dot">.</span>
+
+      <nav class="nav">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a href="landing.html" class="btn btn-primary">Quero um Orçamento Personalizado</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">🚀 Design, presença digital e conversão</div>
+          <h1>
+            Sua marca mais <span class="highlight">profissional</span>,
+            mais atrativa e pronta para vender no digital.
+          </h1>
+          <p>
+            Eu ajudo negócios a se destacarem com design estratégico, criativos para redes sociais, landing pages, identidade visual e soluções pensadas para gerar autoridade, atenção e contato.
+          </p>
+
+          <div class="hero-actions">
+            <a href="landing.html" class="btn btn-primary">Quero um orçamento</a>
+            <a class="btn btn-secondary" href="#portfolio">Ver portfólio</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Design</strong>
+              <span>Artes profissionais para fortalecer sua marca</span>
+            </div>
+            <div class="metric">
+              <strong>Landing Pages</strong>
+              <span>Páginas focadas em apresentação e conversão</span>
+            </div>
+            <div class="metric">
+              <strong>Tráfego Pago</strong>
+              <span>Estratégia para atrair mais clientes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card card">
+            <div class="profile-mini">
+              <img src="dyeugitosfoto.jpg" alt="Foto Dyeguitos Design" />
+              <div>
+                <h3><span class="brand-name">dyeguitos</span><span class="dot">.</span></h3>
+                <small>@dyeguitosdesign</small>
+                <p>Designer gráfico, web designer e gestor de tráfego</p>
+              </div>
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <div class="feature-icon">🎨</div>
+                <div>
+                  <strong>Design estratégico</strong>
+                  <span>Artes que valorizam sua marca e comunicam com clareza.</span>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-icon">💻</div>
+                <div>
+                  <strong>Páginas modernas</strong>
+                  <span>Landing pages com visual forte e estrutura profissional.</span>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-icon">📈</div>
+                <div>
+                  <strong>Foco em resultado</strong>
+                  <span>Mais autoridade, mais presença digital e mais chances de fechar clientes.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Serviços para destacar sua marca</h2>
+            <p>Uma estrutura completa para quem quer melhorar a imagem do negócio, profissionalizar a presença digital e transformar atenção em oportunidade.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service">
+            <div class="service-icon">🖌️</div>
+            <h3>Design para redes sociais</h3>
+            <p>Criação de posts, carrosséis, stories e criativos visuais com identidade e impacto.</p>
+            <ul>
+              <li>Posts profissionais</li>
+              <li>Carrosséis estratégicos</li>
+              <li>Stories e campanhas</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">🌐</div>
+            <h3>Sites e landing pages</h3>
+            <p>Páginas modernas para apresentar seu serviço, captar leads e gerar mais confiança.</p>
+            <ul>
+              <li>Visual responsivo</li>
+              <li>Estrutura comercial</li>
+              <li>Botões de contato e CTA</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">📣</div>
+            <h3>Gestão de tráfego</h3>
+            <p>Campanhas para ampliar alcance, atrair clientes e acelerar resultados com estratégia.</p>
+            <ul>
+              <li>Meta Ads</li>
+              <li>Criativos para anúncios</li>
+              <li>Direcionamento para WhatsApp</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Projetos e trabalhos visuais</h2>
+            <p>Exemplos de materiais que ajudam empresas, marcas e profissionais a se posicionarem melhor no Instagram e no digital.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-item">
+            <div class="portfolio-image">Mockup de projeto / imagem do portfólio</div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Social Media</span>
+              <h3>Conteúdo visual para Instagram</h3>
+              <p>Peças pensadas para chamar atenção, comunicar valor e deixar o perfil mais profissional.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item">
+            <div class="portfolio-image">Landing page / site / apresentação</div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Web Design</span>
+              <h3>Páginas com foco em conversão</h3>
+              <p>Estrutura visual moderna para apresentar serviços, fortalecer autoridade e facilitar o contato.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item">
+            <div class="portfolio-image">Criativo / campanha / anúncio</div>
+            <div class="portfolio-content">
+              <span class="portfolio-tag">Performance</span>
+              <h3>Campanhas e criativos estratégicos</h3>
+              <p>Materiais preparados para anúncios, lançamentos, promoções e ações comerciais.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about">
+        <div class="about-image">Escolher uma arte top pra deixar aqui</div>
+
+        <div class="about-card card">
+          <h2>Sobre o Dyeguitos. </h2>
+          <p>
+            O Dyeguitos existe para ajudar marcas a terem uma presença digital mais forte, visualmente profissional e estrategicamente mais atrativa.
+          </p>
+          <p>
+            O objetivo é unir design, comunicação e posicionamento para transformar perfis, páginas e campanhas em algo que realmente passe valor e gere mais oportunidades de negócio.
+          </p>
+
+          <div class="about-points">
+            <div>Atendimento para negócios que querem crescer com mais profissionalismo.</div>
+            <div>Visual moderno, comercial e adaptado para redes sociais e web.</div>
+            <div>Projetos pensados para valorizar sua marca e facilitar a conversão.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Vamos tirar sua marca do básico?</h2>
+            <p>
+              Se você quer um perfil mais profissional, uma landing page de apresentação ou criativos para atrair mais clientes, fale comigo e vamos montar a melhor solução para o seu negócio.
+            </p>
+          </div>
+
+          <a class="btn btn-primary" href="https://wa.me/5532991287307" target="_blank">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contato</h2>
+            <p>Escolha o melhor canal para falar sobre seu projeto, orçamento ou parceria.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="https://wa.me/5532991287307" target="_blank">
+            <strong>WhatsApp</strong>
+            <span>Atendimento rápido para orçamento e dúvidas.</span>
+          </a>
+
+          <a class="contact-card" href="https://instagram.com/dyeguitosdesign" target="_blank">
+            <strong>Instagram</strong>
+            <span>@dyeguitosdesign</span>
+          </a>
+
+          <a class="contact-card" href="https://www.behance.net/dyegometelo1" target="_blank">
+            <strong>Portfólio</strong>
+            <span>Veja mais trabalhos e projetos visuais.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Dyeguitos © 2022</div>
+      <div>Design, presença digital e estratégia para sua marca.</div>
+    </div>
+  </footer>
+</body>
+</html>
